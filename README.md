@@ -8,6 +8,16 @@
 
 > **Para conocer el flujo en cinco minutos**, descarga [la presentación HTML](Viral-RPP-Presentacion.html) con el botón de descarga de GitHub y abre el archivo en tu navegador. Incluye los dos videos y funciona sin conexión. GitHub puede omitir la vista previa por el tamaño del archivo.
 
+## Instalación desde Codex
+
+Copia esta línea en un chat con acceso a GitHub y al equipo local.
+
+```text
+Instala https://github.com/ppetitv/viral-rpp con bash instalar.sh y verifica la prueba de montaje.
+```
+
+Codex debe clonar el repositorio privado y ejecutar el [instalador](instalar.sh) desde su raíz. Este prepara Python, Canvas, FFmpeg y ffprobe, y genera un video de prueba sin créditos. Si solo pegas la URL, Codex podría preguntarte qué deseas hacer. Necesitas acceso al repositorio y aceptar los permisos de tu equipo cuando correspondan. [Requisitos, compatibilidad y recuperación](docs/instalacion.md).
+
 ## Primera historia en Codex
 
 Con el skill [instalado](docs/instalacion.md), abre una carpeta de trabajo nueva. Pega este pedido y sustituye el marcador por la URL de tu nota.

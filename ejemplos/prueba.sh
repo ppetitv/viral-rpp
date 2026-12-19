@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
+source "$root/scripts/entorno.sh"
 f=${FFMPEG:-ffmpeg}
 mkdir -p "$root/salida"
 dir=$(mktemp -d "$root/salida/prueba.XXXXXX")

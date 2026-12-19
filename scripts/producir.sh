@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 S=$(cd "$(dirname "$0")" && pwd)
+source "$S/entorno.sh"
 export NODE_PATH=${NODE_PATH:-$S/../node_modules:$PWD/node_modules}
 export PYTHON=${PYTHON:-python3}
 if [[ "$PYTHON" = python3 && -x "$S/../.venv/bin/python" ]]; then export PYTHON="$S/../.venv/bin/python"; fi

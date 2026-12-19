@@ -4,7 +4,25 @@
 
 Para revisar los ejemplos basta con descargar el HTML y abrirlo en un navegador. Para trabajar con el skill necesitas Codex y acceso de lectura al repositorio privado. Usa una terminal Bash. En Windows ejecuta los comandos dentro de Ubuntu en WSL y abre el proyecto desde el mismo entorno que utiliza Codex.
 
-## 1. Instalar herramientas de producción
+## Opción recomendada · Un mensaje
+
+```text
+Instala https://github.com/ppetitv/viral-rpp con bash instalar.sh y verifica la prueba de montaje.
+```
+
+El acceso es privado. Inicia sesión en GitHub con una cuenta autorizada. Git y Bash deben estar disponibles para clonar y ejecutar el instalador. Si Git no está disponible, descarga el ZIP desde GitHub, descomprímelo y pide a Codex que ejecute `bash instalar.sh` en esa carpeta.
+
+El asistente trabaja en un clon temporal. El instalador crea `~/.agents/skills/viral-rpp`, prepara un entorno Python privado, descarga NumPy, Pillow y los paquetes npm fijados en package-lock.json. Prefiere FFmpeg y ffprobe del sistema y ofrece binarios locales para arquitecturas compatibles. Revisa el compilador y genera una prueba de ocho segundos. El resultado esperado es «3 eventos verificados» y la ruta de final.mp4. Abre un chat nuevo y escribe `$viral-rpp`. Si hace falta reinicia Codex.
+
+- **macOS** usa herramientas de línea de comandos de Apple y Homebrew si faltan Python o Node. Si faltan las herramientas de Apple, completa la ventana de instalación y reintenta.
+- **Debian, Ubuntu y WSL** usan apt para paquetes ausentes. El sistema puede pedir contraseña local. En distribuciones antiguas puede hacer falta una versión más reciente de Node o Python.
+- **Otras distribuciones** deben proporcionar los requisitos mediante su gestor local. El script indica qué falta.
+- **Instalación anterior**. Si detecta una copia previa desde otra ruta, se detiene para preservarla. No se guardan claves ni se configura ElevenLabs automáticamente.
+- **Diagnóstico**. Si falla una instalación nueva, revisa la ruta de respaldo indicada y corrige el error antes de reintentar. Para probar en una carpeta alternativa usa `VIRAL_RPP_DEST="/ruta/absoluta/viral-rpp" bash instalar.sh`. Esa ruta no se registra sola en Codex.
+
+## Alternativa manual
+
+### 1. Instalar herramientas de producción
 
 El montaje usa Node.js 20 o posterior con npm, Python 3.11 o posterior con entornos virtuales, FFmpeg con H.264 y AAC, ffprobe, Git y un compilador C++17. Necesitas acceso a internet para instalar paquetes, consultar fuentes o utilizar servicios de voz e imagen.
 
@@ -30,17 +48,17 @@ ffmpeg -encoders 2>/dev/null | grep -E 'libx264| aac '
 c++ --version
 ```
 
-## 2. Instalar el skill
+### 2. Instalar el skill
 
 Usa la cuenta de GitHub que tiene acceso. Esta instalación utiliza la carpeta de skills del equipo. Si ya existe una copia en esa ruta, revisa la sección de actualización antes de continuar.
 
 ```bash
-mkdir -p "$HOME/.codex/skills"
-git clone https://github.com/ppetitv/viral-rpp.git "$HOME/.codex/skills/viral-rpp"
-cd "$HOME/.codex/skills/viral-rpp"
+mkdir -p "$HOME/.agents/skills"
+git clone https://github.com/ppetitv/viral-rpp.git "$HOME/.agents/skills/viral-rpp"
+cd "$HOME/.agents/skills/viral-rpp"
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-npm install --no-audit --no-fund
+npm ci --ignore-scripts --no-audit --no-fund
 bash ejemplos/prueba.sh
 ```
 
@@ -51,7 +69,7 @@ Si tu entorno usa otra carpeta para skills, adapta la ruta en todos los comandos
 Si aportas una locución final, omite este paso. Para generar voz desde texto, utiliza una clave propia con acceso a síntesis y a la voz [Terry](https://elevenlabs.io/voices/ulJB4yAMefhHYn0FWgGy). Usa el panel de tu cuenta de ElevenLabs para crear la clave. El inicio de sesión en el navegador por sí solo no configura el script.
 
 ```bash
-S="$HOME/.codex/skills/viral-rpp/scripts"
+S="$HOME/.agents/skills/viral-rpp/scripts"
 python3 "$S/voz.py" configurar
 python3 "$S/voz.py" estado
 ```
@@ -75,9 +93,11 @@ Los tonos son `normal`, `periodistico`, `dinamico` y `conversacional`. Conserva 
 ## 4. Actualizar
 
 ```bash
-cd "$HOME/.codex/skills/viral-rpp"
+cd "$HOME/.agents/skills/viral-rpp"
 git status --short
 ```
+
+Si instalaste automáticamente, la copia de ejecución no incluye Git. Pide a Codex que pruebe la versión nueva en una carpeta alternativa y preserve la anterior fuera de las carpetas de skills antes de reinstalar en la ruta definitiva. No muevas un entorno virtual para reutilizarlo.
 
 Si es un clon limpio, ejecuta `git pull --ff-only`, vuelve a instalar las dependencias del paso 2 y repite la prueba. Si instalaste desde ZIP, conserva una copia de respaldo fuera del directorio de skills y clona en una ruta libre. No sobrescribas cambios locales.
 
