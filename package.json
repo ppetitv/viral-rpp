@@ -1,0 +1,1 @@
+{"name":"viral-rpp","private":true,"version":"1.0.0","engines":{"node":">=20"},"dependencies":{"@napi-rs/canvas":"1.2.1"}}

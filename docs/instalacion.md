@@ -1,0 +1,97 @@
+# Instalar Viral RPP
+
+[Volver al inicio](../README.md) · [Guía para editores](edicion.md)
+
+Para revisar los ejemplos basta con descargar el HTML y abrirlo en un navegador. Para trabajar con el skill necesitas Codex y acceso de lectura al repositorio privado. Usa una terminal Bash. En Windows ejecuta los comandos dentro de Ubuntu en WSL y abre el proyecto desde el mismo entorno que utiliza Codex.
+
+## 1. Instalar herramientas de producción
+
+El montaje usa Node.js 20 o posterior con npm, Python 3.11 o posterior con entornos virtuales, FFmpeg con H.264 y AAC, ffprobe, Git y un compilador C++17. Necesitas acceso a internet para instalar paquetes, consultar fuentes o utilizar servicios de voz e imagen.
+
+**macOS** con Homebrew. Si ya tienes las herramientas de línea de comandos de Apple puedes omitir la primera línea.
+
+```bash
+xcode-select --install
+brew install git node python ffmpeg
+```
+
+**Ubuntu y WSL** con Ubuntu. Comprueba las versiones antes de seguir. Si el repositorio de tu distribución ofrece Node anterior a 20, instala una versión LTS compatible desde [Node.js](https://nodejs.org/).
+
+```bash
+sudo apt update
+sudo apt install git build-essential python3 python3-venv ffmpeg nodejs npm
+```
+
+```bash
+node --version
+python3 --version
+ffprobe -version
+ffmpeg -encoders 2>/dev/null | grep -E 'libx264| aac '
+c++ --version
+```
+
+## 2. Instalar el skill
+
+Usa la cuenta de GitHub que tiene acceso. Esta instalación utiliza la carpeta de skills del equipo. Si ya existe una copia en esa ruta, revisa la sección de actualización antes de continuar.
+
+```bash
+mkdir -p "$HOME/.codex/skills"
+git clone https://github.com/ppetitv/viral-rpp.git "$HOME/.codex/skills/viral-rpp"
+cd "$HOME/.codex/skills/viral-rpp"
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+npm install --no-audit --no-fund
+bash ejemplos/prueba.sh
+```
+
+Si tu entorno usa otra carpeta para skills, adapta la ruta en todos los comandos. Abre una conversación nueva de Codex, selecciona Viral RPP o escribe `$viral-rpp`. Para una primera prueba pide únicamente el guion. Cada editor debe usar una carpeta de producción separada.
+
+## 3. Configurar Terry cuando se requiera síntesis
+
+Si aportas una locución final, omite este paso. Para generar voz desde texto, utiliza una clave propia con acceso a síntesis y a la voz [Terry](https://elevenlabs.io/voices/ulJB4yAMefhHYn0FWgGy). Usa el panel de tu cuenta de ElevenLabs para crear la clave. El inicio de sesión en el navegador por sí solo no configura el script.
+
+```bash
+S="$HOME/.codex/skills/viral-rpp/scripts"
+python3 "$S/voz.py" configurar
+python3 "$S/voz.py" estado
+```
+
+Pega la clave en la terminal con entrada oculta. Se guarda en texto plano con permisos privados en `~/.config/viral-rpp/elevenlabs.key`. Si el equipo inyecta `ELEVENLABS_API_KEY`, esta variable tiene prioridad. No pegues claves en Codex, guiones o incidencias. El comando de estado solo comprueba la presencia de una clave.
+
+En la carpeta de la historia, crea `guion.txt` con la locución aprobada, sin acotaciones ni marcas de tiempo. Prueba el comando sin consumo.
+
+```bash
+python3 "$S/voz.py" generar guion.txt --tono periodistico --simular
+```
+
+Solo con el texto aprobado y presupuesto disponible, quita la opción de simulación. Esta llamada envía el texto a ElevenLabs y puede consumir créditos.
+
+```bash
+python3 "$S/voz.py" generar guion.txt --tono periodistico --toma 1
+```
+
+Los tonos son `normal`, `periodistico`, `dinamico` y `conversacional`. Conserva el MP3 y el JSON. Reutiliza la toma en las correcciones visuales.
+
+## 4. Actualizar
+
+```bash
+cd "$HOME/.codex/skills/viral-rpp"
+git status --short
+```
+
+Si es un clon limpio, ejecuta `git pull --ff-only`, vuelve a instalar las dependencias del paso 2 y repite la prueba. Si instalaste desde ZIP, conserva una copia de respaldo fuera del directorio de skills y clona en una ruta libre. No sobrescribas cambios locales.
+
+## Diagnóstico
+
+| Síntoma | Qué comprobar |
+|---|---|
+| GitHub devuelve 404 | Cuenta activa y acceso al repositorio privado |
+| Codex no encuentra el skill | La carpeta contiene SKILL.md directamente y el entorno de Codex coincide con el de instalación |
+| Falta canvas | Ejecuta npm install en el clon y en el sistema donde renderizas |
+| Faltan Pillow o NumPy | Comprueba la carpeta .venv y la variable PYTHON |
+| Error de FFmpeg | Revisa los codificadores o proporciona FFMPEG con la ruta al ejecutable |
+| Tipografía diferente | Sin Helvetica Neue Condensed Black se usa Roboto Condensed Black. Comprueba tipografia.json |
+| Error de voz | Comprueba permisos de síntesis, acceso a Terry, saldo y variables de entorno. No compartas la clave |
+| Fallo del control FX | Revisa intención, tiempos, niveles y que el archivo final lleve la mezcla correcta |
+
+La prueba local se ejecutó en macOS. Linux y WSL requieren validación en el equipo de destino. El render usa Bash y no funciona directamente en PowerShell.

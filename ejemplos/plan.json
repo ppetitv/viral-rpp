@@ -1,0 +1,14 @@
+{
+  "formato": "vertical",
+  "espacial": true,
+  "escenas": [{
+    "inicio": 0,
+    "titulo": "MIRAFLORES",
+    "capas": [["muestra.png",0,0,0,810,-2,32,-16,2]],
+    "fx": [
+      {"desde": 0.1, "tipo": "aire", "duracion": 0.65, "pan": 0.45, "intencion": "Entrada del plano"},
+      {"desde": 1.25, "tipo": "follaje", "duracion": 0.55, "intencion": "Roce de hojas"},
+      {"desde": 3.15, "tipo": "cuerpo", "duracion": 0.42, "intencion": "Placa de cierre"}
+    ]
+  }]
+}
