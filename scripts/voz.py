@@ -47,7 +47,17 @@ req=urllib.request.Request(url,raw,{'xi-api-key':key,'Content-Type':'application
 try:
     with urllib.request.urlopen(req,timeout=120) as res: data=json.load(res)
 except urllib.error.HTTPError as err:
-    sys.exit(f'ElevenLabs HTTP {err.code}. Revisa permisos TTS, Terry, plan y saldo. No se reintentó.')
+    try:
+        detail=json.loads(err.read()).get('detail',{})
+        reason=detail.get('status','') if isinstance(detail,dict) else ''
+    except (ValueError,AttributeError,OSError):reason=''
+    if reason in ('quota_exceeded','insufficient_credits'):msg='Saldo o cuota insuficiente. Ofrece B, D o E.'
+    elif reason in ('voice_not_found','voice_access_denied'):msg='Terry no está disponible para esta cuenta.'
+    elif reason=='missing_permissions' or err.code==403:msg='Revisa permisos TTS, plan y acceso a la voz.'
+    elif reason=='invalid_api_key' or err.code==401:msg='Comprueba la autenticación de la API.'
+    elif err.code==429:msg='Límite temporal de solicitudes. Comprueba el historial.'
+    else:msg='Causa sin confirmar. Comprueba el historial antes de repetir.'
+    sys.exit(f'ElevenLabs HTTP {err.code}. {msg} No se reintentó.')
 except (OSError,ValueError):
     sys.exit('Sin respuesta válida. Comprueba el historial antes de repetir para evitar cargos dobles.')
 audio=base64.b64decode(data.pop('audio_base64'),validate=True)

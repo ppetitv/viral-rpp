@@ -67,7 +67,23 @@ Pregunta por insumos con «Tengo todo», «Tengo algunos», «Generar todo», «
 
 En las opciones que incluyen generación usa la versión más reciente de GPT Image disponible para crear fondos, objetos y recortes transparentes faltantes. Identifica una recreación de hechos reales como ilustración. Para video usa metraje autorizado o anima capas con el motor. Nunca atribuyas a GPT Image la captura de hechos reales.
 
-Usa Terry de ElevenLabs por defecto si no hay locución aportada ni otra voz solicitada. Conserva cualquier toma suministrada con su duración y pausas. No vuelvas a preguntar por la voz predeterminada. Usa [producción](references/produccion.md) para generar Terry y obtener sus tiempos. En Director entrega audio reproducible y ofrece «Aprobar», «Más dinámica», «Más periodística», «Más conversacional» o «Regenerar». Espera antes de montar. Si cambian solo gráficos reutiliza la toma aprobada. Sin acceso a Terry explica la causa y ofrece subir audio. No sustituyas la voz silenciosamente.
+## Locución y alternativas
+
+En cada producción respeta primero las instrucciones explícitas, el audio final aportado y las tomas ya aprobadas. Con grabación definitiva omite el selector, la consulta a ElevenLabs y toda síntesis. Conserva el audio, sus palabras, pausas y duración. Una corrección visual reutiliza la toma. Al reemplazarla mide la nueva y sincroniza de nuevo guion, rótulos, cámara, FX, subtítulos y cierre.
+
+Tras aprobar el guion, consulta la preferencia local. Sin preferencia, usa Terry por API si está configurada. Ejecuta `python3 "$S/voz.py" estado` sin revelar la clave. La presencia de una clave no garantiza saldo, permisos ni acceso. No hagas llamadas de pago como diagnóstico. Si falta la clave o falla la generación, indica la causa comprobada y muestra un selector de una sola respuesta, incluso en Automático. Sin respuesta válida revisa primero el historial para evitar cargos duplicados. Si faltan créditos, prioriza B, D y E. No cambies de voz ni consumas créditos de otra vía por tu cuenta.
+
+**¿Cómo deseas generar la locución?** Incluye en las opciones el costo y las limitaciones antes de la selección.
+
+- A · ElevenLabs en el navegador con Computer Use. Puede consumir más tokens de GPT y tardar más que la API. También usa créditos de ElevenLabs.
+- B · Voz local para borrador. Puede sonar menos natural y expresiva que Terry. Sin créditos de ElevenLabs.
+- C · Configurar o corregir la API. Recomendada para uso frecuente. Terry de Voice Library requiere un plan de pago compatible, permisos y créditos.
+- D · Subir una locución propia. Conserva la grabación original.
+- E · Continuar sin locución. Cuenta la historia con texto, imágenes y efectos.
+
+Sigue la [guía de locución](references/locucion.md). Con la opción A muestra el aviso también si es la preferida y espera la elección informada antes de usar el navegador. Si ya hay una preferencia, propón esa vía primero sin repetir decisiones confirmadas. Ofrece usarla solo en esta pieza o recordarla, sin guardar nada por defecto. En Director presenta audio reproducible y espera «Aprobar», «Más dinámica», «Más periodística», «Más conversacional» o «Regenerar» según el motor disponible. Con E revisa el ritmo visual en lugar de aprobar voz. La elección de una ruta pendiente tiene prioridad sobre el avance automático. Si se usa una versión sin narración, entrega el MP4 con FX y omite la copia de solo voz.
+
+### Montaje
 
 Si aparecen personajes o animales ilustrados, aplica la [animación articulada](references/editorial.md#personajes-y-animales) y revisa el [monito de Miraflores V3.3](references/monito-v33.mp4). Desglosa por plano la intención, pose, articulaciones, apoyos y tiempos. Conserva íntegros los gestos del registro documental.
 

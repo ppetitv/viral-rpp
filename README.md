@@ -41,11 +41,15 @@ Elige una opción. Codex te pedirá el enlace, el guion, el tema o la grabación
 | 2. Configuración | Vertical u horizontal, Director o Automático y duración | Encuadre y tiempos |
 | 3. Guion | Elegir una apertura o conservar el texto | Tiempos, locución, imagen, rótulos y sonido |
 | 4. Material | Aportar archivos, buscar en rpp.pe o ilustrar | Créditos, permisos y recreaciones identificadas |
-| 5. Voz | Terry de ElevenLabs o grabación propia | Pronunciación, ritmo y duración real |
+| 5. Voz | [Terry, voz local, audio propio o pieza visual](references/locucion.md) | Pronunciación, ritmo y duración real |
 | 6. Montaje | Revisar la primera versión | Cámara, contraste, gestos, FX, subtítulos y cierre |
 | 7. Entrega | Aprobar o pedir cambios por segundo | MP4 mezclado, versión de voz, portada, SRT y pistas |
 
 **Director** permite aprobar guion y voz. **Automático** avanza sin esas pausas. Ningún modo publica en redes. El equipo editorial decide cuándo difundir el contenido.
+
+## Si falta la clave de ElevenLabs
+
+Tras aprobar el guion, Viral RPP ofrece [cinco alternativas](references/locucion.md). Puedes usar el navegador, probar una voz local, configurar la API, aportar tu audio o continuar con texto y FX. **Computer Use puede consumir más tokens de GPT y tardar más que la API directa.** La generación web también consume créditos de ElevenLabs. Si ya entregaste un audio definitivo, se conserva sin pedir otra elección.
 
 ## Dos ejemplos para revisar
 

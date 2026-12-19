@@ -13,7 +13,13 @@ D=$(mktemp -d /tmp/viral-rpp.XXXXXXXX)
 export TEMP_RPP="$D"
 trap 'rm -rf "$D"' EXIT
 mkdir -p sonido
-"$F" -v error -i "$1" -ac 1 -ar 44100 -y sonido/Voz.wav
+if [[ "${1:-}" == --sin-locucion ]]; then
+ dur=${2:?Indica duración en segundos}
+ "$PYTHON" -c 'import sys,json;d=float(sys.argv[1]);sys.exit(0 if 4.913<d<float("inf") and not json.load(open("plan.json")).get("soloVoz") else "Duración o plan incompatible con la pieza sin voz")' "$dur"
+ "$F" -v error -f lavfi -i anullsrc=r=44100:cl=mono -t "$dur" -y sonido/Voz.wav
+else
+ "$F" -v error -i "$1" -ac 1 -ar 44100 -y sonido/Voz.wav
+fi
 L=$("$PYTHON" -c 'import wave;w=wave.open("sonido/Voz.wav");print(w.getnframes()/44100)')
 "$PYTHON" "$S/subs.py" "$L"
 flags=(-O3 -ffast-math -std=c++17)
@@ -41,7 +47,9 @@ mux(){
  "$F" -v error -i "$D/imagen.mp4" -i "$1" -map 0:v -map 1:a -c:v copy -c:a "$2" -ar 44100 -b:a 224k -video_track_timescale 44100 -y "$D/temp.mp4"
  "$PYTHON" "$S/duracion.py" "$D/temp.mp4" "$3"
 }
-if [[ "$1" == *.mp3 ]] && "$F" -hide_banner -i "$1" -f null - 2>&1 | grep 'Audio: mp3.*44100 Hz' >/dev/null; then
+if [[ "$1" == --sin-locucion ]]; then
+ : # Solo se entrega la mezcla visual con FX
+elif [[ "$1" == *.mp3 ]] && "$F" -hide_banner -i "$1" -f null - 2>&1 | grep 'Audio: mp3.*44100 Hz' >/dev/null; then
  mux "$1" copy solo-voz.mp4
 else
  mux "$1" aac solo-voz.mp4

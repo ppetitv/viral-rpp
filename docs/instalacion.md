@@ -66,6 +66,8 @@ Si tu entorno usa otra carpeta para skills, adapta la ruta en todos los comandos
 
 ## 3. Configurar Terry cuando se requiera síntesis
 
+Consulta las [cinco rutas de locución](../references/locucion.md) si no tienes clave. Computer Use puede consumir más tokens de GPT que la API, además de créditos de ElevenLabs.
+
 Si aportas una locución final, omite este paso. Para generar voz desde texto, utiliza una clave propia con acceso a síntesis y a la voz [Terry](https://elevenlabs.io/voices/ulJB4yAMefhHYn0FWgGy). Usa el panel de tu cuenta de ElevenLabs para crear la clave. El inicio de sesión en el navegador por sí solo no configura el script.
 
 ```bash

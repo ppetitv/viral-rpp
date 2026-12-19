@@ -61,6 +61,8 @@ Ejemplo abreviado de Miraflores en vertical. Los tiempos corresponden al montaje
 
 > Apruebo la apertura A y el guion. Genera una toma dinámica con Terry. Quiero escucharla antes del montaje.
 
+Si Terry no está disponible, revisa las [cinco alternativas de locución](../references/locucion.md). Computer Use puede consumir más tokens de GPT que la API directa y usa créditos de ElevenLabs. Para evaluar una voz local, pide primero una muestra de cinco segundos.
+
 Comprueba los nombres propios y las cifras. Al aprobar la voz, fija su duración y actualiza el guion, los subtítulos y los efectos.
 
 ## 4. Dirige el montaje
