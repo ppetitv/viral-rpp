@@ -4,7 +4,26 @@
 
 ## 1. Elige un punto de partida
 
-Copia el pedido que más se acerque a tu caso. Adjunta los archivos o reemplaza el texto entre corchetes. Si ya fijaste formato o duración, el asistente puede saltar esas preguntas.
+Abre una conversación nueva en la carpeta de tu historia y escribe únicamente
+
+```text
+$viral-rpp
+```
+
+La primera pregunta será **¿Qué vamos a contar?**
+
+1. Una nota de RPP
+2. Tengo un guion
+3. Crear un guion
+4. Tengo una locución
+
+Elige una opción. Codex te pedirá el enlace, el guion, el tema o la grabación según corresponda. Después elegirás el formato, el modo de trabajo y la duración, paso a paso. Si ya diste algún dato, Codex lo aprovechará sin volver a preguntarlo.
+
+Si aportas un guion, podrás conservarlo palabra por palabra o reinterpretarlo. En modo Director, revisarás primero el guion y después la voz antes del montaje.
+
+### Atajos opcionales para encargos ya definidos
+
+Estos ejemplos adelantan decisiones. Para recorrer todos los selectores, empieza con el comando breve.
 
 **Nota publicada**
 

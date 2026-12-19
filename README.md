@@ -20,18 +20,25 @@ Codex debe clonar el repositorio privado y ejecutar el [instalador](instalar.sh)
 
 ## Primera historia en Codex
 
-Con el skill [instalado](docs/instalacion.md), abre una carpeta de trabajo nueva. Pega este pedido y sustituye el marcador por la URL de tu nota.
+Abre una conversación nueva en la carpeta de tu historia y escribe únicamente
 
 ```text
-Usa $viral-rpp con [URL de rpp.pe]. Revisa también los videos de la nota.
-Vertical 9:16, duración automática, modo Director.
-Propón tres aperturas y un guion cronometrado. Espera mi aprobación.
+$viral-rpp
 ```
+
+La primera pregunta será **¿Qué vamos a contar?**
+
+1. Una nota de RPP
+2. Tengo un guion
+3. Crear un guion
+4. Tengo una locución
+
+Elige una opción. Codex te pedirá el enlace, el guion, el tema o la grabación según corresponda. Después elegirás el formato, el modo de trabajo y la duración, paso a paso. Si ya diste algún dato, Codex lo aprovechará sin volver a preguntarlo.
 
 | Paso | Tu decisión | Resultado que debes revisar |
 |---|---|---|
 | 1. Origen | Nota, guion, tema o audio | Fuentes, fecha de corte y límites de verificación |
-| 2. Formato | Vertical 1080 × 1920 u horizontal 1920 × 1080 | Encuadre y duración |
+| 2. Configuración | Vertical u horizontal, Director o Automático y duración | Encuadre y tiempos |
 | 3. Guion | Elegir una apertura o conservar el texto | Tiempos, locución, imagen, rótulos y sonido |
 | 4. Material | Aportar archivos, buscar en rpp.pe o ilustrar | Créditos, permisos y recreaciones identificadas |
 | 5. Voz | Terry de ElevenLabs o grabación propia | Pronunciación, ritmo y duración real |

@@ -19,12 +19,14 @@ Antes de montar registra por escena efectos para acciones, materiales y contacto
 
 ## Entrada y decisiones
 
+Si se inicia una historia con `$viral-rpp` sin insumos ni decisiones, muestra únicamente «¿Qué vamos a contar?» con las cuatro opciones del paso 1 y espera. Después pide solo el insumo de la ruta elegida. Avanza una decisión por turno y espera la respuesta antes de presentar la siguiente. No presupongas una nota, formato, modo ni duración. Revisa los videos, genera aperturas cuando corresponda y cronometra el guion sin exigir que el editor lo pida. Si el usuario consulta el funcionamiento del skill, responde a su consulta sin iniciar una producción.
+
 Usa request_user_input_async con opciones seleccionables cuando esté disponible. En su ausencia ofrece un menú numerado. Presenta solo las preguntas pendientes y espera las respuestas que condicionan el trabajo. Si el usuario ya aportó la nota o el audio, entra por esa ruta. No repitas preguntas respondidas.
 
 1. «¿Qué vamos a contar?» Opciones «Una nota de RPP», «Tengo un guion», «Crear un guion», «Tengo una locución». Solicita URL o texto, guion adjunto, tema o audio respectivamente. Lee la nota completa y analiza también sus videos según la revisión audiovisual de abajo. Si falla el acceso a la nota, solicita el texto.
 2. Para un guion pregunta «¿Cómo quieres trabajar el guion?» con «Reinterpretar para redes» y «Mantener palabra por palabra». En la segunda opción aplica el gancho en imagen, sin añadir frases habladas. Si llega una grabación definitiva manda el audio. Transcribe, mide y conserva cada palabra, velocidad, pausa y duración. Omite TTS y cualquier reescritura.
 3. Pregunta siempre «¿Qué formato tendrá el video?» si no se indicó ya. Usa un selector con «Vertical · 9:16 · 1080 × 1920» y «Horizontal · 16:9 · 1920 × 1080». Es independiente del audio y la duración. Registra la elección en el encabezado del guion y en plan.json antes del storyboard. Adapta encuadre, capas, rótulos, subtítulos, portada y cierre desde el inicio.
-4. Ofrece en una misma ronda «Director» (predeterminado, revisión de guion y voz) o «Automático» (elige y produce sin pausas editoriales salvo indicación expresa). Duración «Automática», «15 s», «30 s», «45 s», «60 s», «Personalizada». En automático apunta a un máximo sugerido de 60 s. Un original bloqueado prima sobre un límite incompatible. No ofrezcas selector de estilo mientras exista solo Editorial Collage.
+4. Pregunta primero por el modo. Ofrece «Director» (predeterminado, revisión de guion y voz) o «Automático» (elige y produce sin pausas editoriales salvo indicación expresa). Tras la respuesta, si la duración no está fijada por una locución o una instrucción previa, ofrece «Automática», «15 s», «30 s», «45 s», «60 s», «Personalizada». En automático apunta a un máximo sugerido de 60 s. Un original bloqueado prima sobre un límite incompatible. No ofrezcas selector de estilo mientras exista solo Editorial Collage.
 
 ## Revisión audiovisual de notas de RPP
 

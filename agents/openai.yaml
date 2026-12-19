@@ -1,4 +1,4 @@
 interface:
   display_name: "Viral RPP"
   short_description: "Produce videos RPP en 9:16 o 16:9 con guion cronometrado"
-  default_prompt: "Usa $viral-rpp para producir un video de RPP con guion cronometrado."
+  default_prompt: "$viral-rpp"
