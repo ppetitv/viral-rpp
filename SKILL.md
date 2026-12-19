@@ -44,7 +44,11 @@ El análisis editorial de un video incrustado no autoriza su reutilización. Res
 
 Identifica audiencia, utilidad, emoción, hecho nuevo y motivo concreto para compartir. Elige servicio, explicación, descubrimiento, actualidad, testimonio, verificación o alerta según la historia. Comprueba cifras, fechas, contexto y atribuciones con fuentes primarias actuales. Distingue hechos de estimaciones. Señala discrepancias de un original bloqueado al editor sin modificarlo. No prometas viralidad.
 
-Para texto nuevo o reinterpretado prepara tres hooks distintos de 0 a 3 s con primer plano comprensible sin sonido. Usa identificación personal, hallazgo o pregunta que se resuelve. Recomienda uno. Desarrolla una historia en segunda persona cuando corresponda, ejemplos locales, consecuencia y acción específica. Renueva el interés con un hallazgo visual o dato a mitad de la pieza. Evita alarmismo, repetición, promesas vacías y suspenso que retrase una alerta urgente. Reserva los últimos 4,913 s para «Comparte este video y sigue a RPP en Instagram, TikTok, Facebook y YouTube». En guion literal o audio aportado conserva el cierre solo en imagen si la frase no existe.
+Antes de escribir o revisar abre la [guía de guion para voz y pantalla](references/guion.md). Aplica sus criterios dentro del flujo actual sin añadir preguntas. En texto nuevo o reinterpretado define una idea central y un detalle verificable que distinga esta historia. Redacta tres aperturas A/B/C de hasta 3 s con ángulos diferentes, tiempo, locución, primer plano, rótulo y frase siguiente. Recomienda una por su valor para la audiencia y la evidencia disponible. Entrega un guion completo con esa elección. Si se elige otra, ajusta el enlace con el cuerpo y recalcula los tiempos.
+
+Escribe primero para el oído. Haz que cada plano avance la historia y que la pregunta inicial reciba una respuesta concreta. Revisa una segunda vez para quitar frases intercambiables, ordenar las revelaciones y contrastar nombres, cifras, citas y atribuciones. Comprueba la lectura con pausas y el inicio sin sonido. En alertas da la acción urgente de inmediato. Conserva la literalidad de guiones bloqueados y grabaciones definitivas. En esos casos limita las variantes al tratamiento visual, sin reescribir la voz ni exigir elegir aperturas.
+
+Resuelve la historia antes de la firma. Reserva los últimos 4,913 s para la placa de cierre con «Comparte este video y sigue a RPP en Instagram, TikTok, Facebook y YouTube». Si la lectura real necesita más tiempo, inicia la frase sobre el último plano del cuerpo y ajusta el texto editable sin cortar ni acelerar la voz. En guion literal o audio aportado conserva el cierre solo en imagen si la frase no existe.
 
 ### Formato obligatorio de todo borrador
 Entrega siempre un guion técnico y literario cronometrado, incluso en modo automático, si piden solo el borrador, en una revisión o con audio aportado. Muestra la tabla en el chat al solicitar aprobación y guarda guion-vNN.md por versión. Encabezado con título, versión, formato, duración total, tipo de tiempos (estimados o medidos), enfoque y voz. Usa estas columnas.
@@ -55,7 +59,7 @@ Entrega siempre un guion técnico y literario cronometrado, incluso en modo auto
 
 Completa todas las filas hasta el cierre institucional. Marca silencios, transiciones y pausas. Usa MM:SS.mmm, sin huecos ni solapamientos, y comprueba que cada duración sea salida menos entrada y que la suma coincida con el total. Indica el intervalo de cada apertura alternativa. Recalcula al editar y reemplaza estimaciones por tiempos reales de la toma aprobada. Añade fuentes y notas debajo. Conserva por separado guion.txt con solo palabras habladas para Terry. Nunca narres códigos de tiempo ni acotaciones.
 
-En Director presenta hooks, guion completo cronometrado, tratamiento y fuentes. Permite elegir hook y «Aprobar y producir», «Solicitar cambios», «Explorar otra narrativa». Espera antes de generar imágenes o gastar créditos. Respeta aprobaciones ya dadas.
+En Director presenta las aperturas cuando correspondan, guion completo cronometrado, tratamiento y fuentes. Permite elegir apertura si hay alternativas y «Aprobar y producir», «Solicitar cambios», «Explorar otra narrativa». Espera antes de generar imágenes o gastar créditos. Respeta aprobaciones ya dadas.
 
 ## Dirección de color obligatoria para todos los estilos
 

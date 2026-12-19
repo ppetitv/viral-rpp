@@ -47,6 +47,10 @@ Elige una opción. Codex te pedirá el enlace, el guion, el tema o la grabación
 
 **Director** permite aprobar guion y voz. **Automático** avanza sin esas pausas. Ningún modo publica en redes. El equipo editorial decide cuándo difundir el contenido.
 
+## Cómo se escribe el guion
+
+La [guía de escritura audiovisual](references/guion.md) muestra cómo elegir tres aperturas, enlazar la primera frase con la segunda y revisar el ritmo de lectura. Incluye ejemplos de dengue y Miraflores. Los textos literales y las grabaciones definitivas se conservan.
+
 ## Si falta la clave de ElevenLabs
 
 Tras aprobar el guion, Viral RPP ofrece [cinco alternativas](references/locucion.md). Puedes usar el navegador, probar una voz local, configurar la API, aportar tu audio o continuar con texto y FX. **Computer Use puede consumir más tokens de GPT y tardar más que la API directa.** La generación web también consume créditos de ElevenLabs. Si ya entregaste un audio definitivo, se conserva sin pedir otra elección.

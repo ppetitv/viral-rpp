@@ -51,6 +51,8 @@ Verifica que una recreación esté identificada como ilustración. No alteres la
 
 ## 3. Aprueba el guion
 
+Compara las tres aperturas junto con la frase siguiente. Revisa la [guía de guion](../references/guion.md) para ver cómo cambia el relato según la pregunta que quieres responder. Si bloqueaste el texto, comprueba que las palabras se mantengan intactas.
+
 Ejemplo abreviado de Miraflores en vertical. Los tiempos corresponden al montaje de referencia V3.3.
 
 | Entrada – salida | Locución | Imagen y cámara | Rótulo | Sonido |
