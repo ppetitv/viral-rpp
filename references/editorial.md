@@ -22,7 +22,7 @@ Primero previsualiza el gesto con cámara inmóvil en su centro local. Luego rec
 
 ## Personajes y animales
 
-Consulta el [segundo ejemplo aprobado, Miraflores V3.3](monito-v33.mp4). Observa la marcha a los 6,1 s, la mirada y el agarre a los 9,2 s y el alcance de perfil a los 23,7 s. Adapta los gestos al relato y a la anatomía de cada especie. Aplica este tratamiento a ilustraciones y recreaciones identificadas. En archivo periodístico conserva las acciones originales.
+En [Miraflores V4](monito-v4.mp4) revisa el rostro en 00:01, la marcha en 00:17 y el brazo extendido en 00:22. Para comparar los gestos consulta [Miraflores V3.3](monito-v33.mp4). Observa la marcha a los 6,1 s, la mirada y el agarre a los 9,2 s y el alcance de perfil a los 23,7 s. Adapta los gestos al relato y a la anatomía de cada especie. Aplica este tratamiento a ilustraciones y recreaciones identificadas. En archivo periodístico conserva las acciones originales.
 
 1. Define por plano qué atrae la atención del sujeto, qué hace y dónde termina. Cambia la pose o la acción al reaparecer, conservando identidad, proporción, luz y dirección de mirada. Prepara vistas distintas si cambia el ángulo.
 2. Genera las piezas separadas con transparencia, margen y solape en cada unión. Separa el entorno y los apoyos del cuerpo. Ancla cabeza al cuello, brazos o patas al torso y extremidades a sus articulaciones. Sitúa los pivotes anatómicos y comprueba las oclusiones. Evita deformar la imagen completa.

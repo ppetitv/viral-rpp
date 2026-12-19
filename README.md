@@ -2,7 +2,7 @@
 
 **De una nota de RPP al video para redes.** Este skill de Codex guía la revisión de fuentes, propone aperturas, prepara un guion con tiempos y produce videos con narración, subtítulos, efectos y cierre institucional.
 
-![Cinco planos del monito de Miraflores, desde el cable hasta el cierre de RPP](docs/miraflores.jpg)
+![Cinco planos del monito de Miraflores, desde el primer plano hasta el cierre de RPP](docs/miraflores.jpg)
 
 [Instalar](docs/instalacion.md) · [Probar sin créditos](#prueba-local) · [Guía de edición](docs/edicion.md) · [Producción técnica](references/produccion.md) · [Presentación interactiva](Viral-RPP-Presentacion.html)
 
@@ -57,7 +57,13 @@ Tras aprobar el guion, Viral RPP ofrece [cinco alternativas](references/locucion
 
 ## Dos ejemplos para revisar
 
-### Miraflores · V3.3
+### Miraflores · V4
+
+[Ver la V4 con audio · 36,005 s](references/monito-v4.mp4) · [Guion de diez planos](references/monito-v4.md) · [Cómo dirigir la narración](references/guion.md#miraflores-v4)
+
+La primera pregunta se responde con la explicación de Serfor. A los 14 segundos, una palta mordisqueada sitúa al espectador dentro de la casa. En 00:22 cambia la pregunta. Escucha la pausa y observa cuándo aparecen la fecha y la respuesta. La V4 conserva la cámara y la animación articulada de la V3.3. El ejemplo corresponde al 18 de diciembre de 2026.
+
+### Miraflores · V3.3 · Referencia sonora anterior
 
 [Descargar el video de 34,273 s](references/monito-v33.mp4) · [Consultar la nota de origen](https://rpp.pe/lima/actualidad/que-se-sabe-del-paradero-del-monito-que-ingreso-a-viviendas-de-vecinos-de-miraflores-serfor-responde-noticia-1723413)
 

@@ -53,13 +53,13 @@ Verifica que una recreación esté identificada como ilustración. No alteres la
 
 Compara las tres aperturas junto con la frase siguiente. Revisa la [guía de guion](../references/guion.md) para ver cómo cambia el relato según la pregunta que quieres responder. Si bloqueaste el texto, comprueba que las palabras se mantengan intactas.
 
-Ejemplo abreviado de Miraflores en vertical. Los tiempos corresponden al montaje de referencia V3.3.
+En [Miraflores V4](../references/monito-v4.mp4), compara la pregunta de apertura con la del rescate. La primera recibe una explicación inmediata. La segunda deja espacio para escuchar la respuesta con su fecha. [Consulta el guion completo con tiempos y fuentes](../references/monito-v4.md).
 
-| Entrada – salida | Locución | Imagen y cámara | Rótulo | Sonido |
-|---|---|---|---|---|
-| 00:00,000 – 00:01,670 | ¿Un mono en tu sala? | Registro vecinal dentro del recorte | ¿UN MONO EN TU SALA? | Papel y entrada grave |
-| 00:01,670 – 00:06,120 | En La Aurora, Miraflores, varios vecinos lo grabaron dentro de sus casas. | Retroceso para ubicar el barrio | LA AURORA · MIRAFLORES | Ambiente de ciudad al final |
-| 00:06,120 – 00:09,230 | También lo vieron trepar postes y caminar por los cables. | Seguimiento lateral de la ilustración | SOBRE LOS CABLES | Contactos irregulares y tensión |
+| Plano | Entrada | Salida | Duración | Locución literal | Imagen y cámara | Texto en pantalla | Sonido |
+|---|---|---|---|---|---|---|---|
+| 01 | 00:00.000 | 00:02.650 | 2,650 s | ¿Qué hacía un mono fraile en Lima? | Abrir desde el rostro ilustrado hasta revelar la ciudad. | ¿UN MONO FRAILE EN LIMA? | Papel y hojas |
+| 02 | 00:02.650 | 00:05.770 | 3,120 s | Según Serfor, llegó por el tráfico ilegal de fauna. | Cortar a la entrevista de RPP. Terry parafrasea al vocero. | JAVIER JARA · VOCERO DE SERFOR · TRÁFICO ILEGAL | Desplazamiento y marco |
+| 03 | 00:05.770 | 00:09.570 | 3,800 s | Tenía apenas cuatro meses. Pesaba menos de medio kilo. | Volver al rostro ilustrado. Parpadeo y ajuste de la mano. | 4 MESES · MENOS DE 500 G | Roce de rama y peso |
 
 > Apruebo la apertura A y el guion. Genera una toma dinámica con Terry. Quiero escucharla antes del montaje.
 
@@ -77,7 +77,7 @@ La cámara avanza entre planos de profundidad distinta. El logo va plano. La fir
 
 ## 5. Pide cambios localizados
 
-> En 00:06 baja el barrido de cámara y conserva las pisadas. En 00:24 deja la mano dentro del encuadre. Genera una versión nueva con la misma voz y duración.
+> En 00:16 baja el barrido de cámara y conserva las pisadas. En 00:22 deja la mano dentro del encuadre. Genera una versión nueva con la misma voz y duración.
 
 Para sustituir una voz pide volver a sincronizar cámara, rótulos, efectos y SRT. Para una prueba A/B conserva cuerpo y cierre y modifica solo la entrada. Registra qué versión se usó en cada plataforma.
 

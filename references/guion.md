@@ -58,7 +58,20 @@ Son fragmentos de práctica sobre versiones históricas. Los tiempos son estimad
 
 Con un primer plano del plato lleno, elige B. El espectador ve qué comprobar y obtiene una acción en la frase siguiente. Recupera luego el motivo del cepillado con la fuente sanitaria vigente. Si el pedido abarca una revisión doméstica, sustituye «revisa tu casa» por los puntos concretos del guion aprobado, como platos de macetas, bebederos y recipientes del patio.
 
-### Miraflores · Una misma imagen, tres preguntas editoriales
+### Miraflores V4
+
+[Ver el montaje](monito-v4.mp4) · [Seguir los diez planos y sus fuentes](monito-v4.md)
+
+1. **Cumple la primera promesa.** «¿Qué hacía un mono fraile en Lima?» La frase siguiente atribuye la explicación a Serfor. Si el público necesita una instrucción, un resultado o una alerta, empieza por ese dato.
+2. **Da escala a la historia.** Cuatro meses y menos de medio kilo permiten imaginar al animal. Elige un detalle que se pueda ver u oír. Evita adjetivos sentimentales, pensamientos atribuidos y peligros inventados.
+3. **Conecta escenas por acción.** Dentro de las casas mordisqueaba paltas. Afuera trepaba postes y caminaba sobre cables. Ese contraste conduce a la ruta de escape. Distingue registro, relato atribuido e ilustración. Elimina las frases que solo repitan el titular.
+4. **Deja que surja la segunda pregunta.** Si el desarrollo abre una duda distinta y la fuente permite resolverla, formúlala cerca de la respuesta. Aquí es «¿Lograron rescatarlo?». Si el encargo es informar sobre el rescate, abre con el estado confirmado y la fecha. Nunca retrases información urgente.
+5. **Dirige la lectura.** Pasa de curiosidad a cercanía y baja el ritmo al preguntar. Marca la intención en la columna de sonido. Con una voz editable prueba una respiración breve si mejora la comprensión. Mide la toma elegida y respeta las pausas aprobadas. No impongas una duración fija ni añadas otra pausa a una grabación final.
+6. **Sincroniza la respuesta.** En la V4 los FX dejan libre 00:23.310–00:24.268. Entra la fecha y recién en 00:25.940 aparece «TODAVÍA NO». En el guion consigna los tiempos internos de pausa y rótulo. Revisa también subtítulos, avance de imagen y música. El público debe entender el desenlace sin audio y oírlo completo sin imagen. Termina con la acción verificada de Serfor antes de la firma.
+
+Antes de aprobar, comprueba qué aporta cada plano, qué evidencia sostiene la respuesta y cuándo se ve por primera vez. Si un dato sigue abierto, señala el límite de lo conocido y su fecha de corte. Actualiza la verificación antes de republicar.
+
+### Otras aperturas para un enfoque de seguimiento
 
 | Opción | Intervalo | Voz | Primer plano y rótulo | Frase siguiente |
 |---|---|---|---|---|
