@@ -21,6 +21,7 @@ else
  "$F" -v error -i "$1" -ac 1 -ar 44100 -y sonido/Voz.wav
 fi
 L=$("$PYTHON" -c 'import wave;w=wave.open("sonido/Voz.wav");print(w.getnframes()/44100)')
+node "$S/editorial.cjs" "$L" --validar-camara
 "$PYTHON" "$S/subs.py" "$L"
 flags=(-O3 -ffast-math -std=c++17)
 if [[ "$(uname -s)" = Darwin && -z "${RPP_PORTABLE:-}" ]]; then
