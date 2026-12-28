@@ -1,4 +1,4 @@
-const fs=require('fs'),dir=process.env.TEMP_RPP||'/tmp/rppdengue',ratio=require(dir+'/datos.json'),subs=JSON.parse(fs.readFileSync('sub.json'))
+const fs=require('fs'),dir=process.env.TEMP_RPP||'/tmp/rppdengue'
 const clamp=x=>Math.min(Math.max(x,0),1),smooth=x=>clamp(x)**2*(3-2*clamp(x)),{sin,cos,PI}=Math
 let seq=[],out=[],t,qt,cam
 function piece(n,x,y,z,w,r=0,sh=0,opts={}){
@@ -44,25 +44,48 @@ function share(){
 }
 
 const plan=JSON.parse(fs.readFileSync('plan.json')),rows=plan.escenas,D=+process.argv[2],end=D-4.913
-const checks=JSON.parse(fs.readFileSync('contraste.json'))
 const spatial=plan.espacial===true,photo=spatial||rows.every(q=>q.arte)
 if(!photo&&rows.some(q=>q.arte))throw Error('Completa el arte V7 de todas las escenas')
 const wide=plan.formato==="horizontal"
 const X=i=>9800+(spatial?(wide?2360:1500):(wide?2650:1330))*(i+1-rows.length)
-if(!(end>0&&rows.length&&rows[0].inicio===0&&rows.at(-1).inicio<end))throw Error('Reservar 4,913 s para cierre')
-const keys=[]
+if(!(Number.isFinite(D)&&end>0&&rows.length&&rows[0].inicio===0&&rows.at(-1).inicio<end))throw Error('Reservar 4,913 s para cierre')
+const keys=[],keyLabels=[]
+// El primer punto de la transición es inamovible: la placa conserva 4,913 s.
+const transitionStart=end-.38
+const seconds=t=>`${t.toFixed(6).replace(/\.?0+$/,'')} s`
 for(let [i,q] of rows.entries()){
  let a=q.inicio,b=rows[i+1]?.inicio??end,d=b-a,x=X(i),sign=i%2?1:-1
  if(d<.8)throw Error('Plano demasiado corto')
+ const first=keys.length
+ if(spatial&&q.camara!=null){
+  if(!Array.isArray(q.camara)||!q.camara.length)throw Error(`Plano ${i+1}: camara debe contener al menos una clave`)
+  for(const [j,k] of q.camara.entries()){
+   const label=`Plano ${i+1}, clave de cámara ${j+1}`
+   if(!Array.isArray(k)||k.length!==8||!k.every(Number.isFinite)||k[0]<0||k[0]>1||k[4]<=0)
+    throw Error(`${label}: usa 8 números finitos, fracción entre 0 y 1 y zoom positivo`)
+   if(j>0&&k[0]<=q.camara[j-1][0])throw Error(`${label}: las fracciones deben ser estrictamente crecientes`)
+   const at=a+d*k[0]
+   if(at>=transitionStart)throw Error(`${label}: ${seconds(at)} invade la transición al cierre. Adelanta la clave a antes de ${seconds(transitionStart)} (el plano inicia en ${seconds(a)}). Se conserva la placa de 4,913 s.`)
+  }
+ }
  if(q.camara)for(let [u,dx,...rest] of q.camara)keys.push([a+d*u,x+dx,...rest])
  else if(spatial)keys.push([a+(i?Math.min(.38,d*.27):0),x-48,-38,140,1,0,0,0],
  [b-Math.min(.56,d*.33),x+58,45,-165,1,0,0,0])
  else keys.push([a+(i?Math.min(.46,d*.25):0),x-35,-32,36,.91,-12,sign*9,sign*3],
  [b-Math.min(.51,d*.31),x+35,12,84,1.13,-7,-sign*7,-sign*3])
+ for(let j=first;j<keys.length;j++)keyLabels.push(`Plano ${i+1}, clave ${q.camara?'explícita':'automática'} ${j-first+1}`)
 }
-if(spatial&&keys.at(-1)[0]>=end-.38)keys.pop()
-keys.push([end-.38,9800,-131,27,.95,-4,4,1],[end+.36,9800,-1510,-551,.94,-1,-2,2],[end+.96,9800,-1602,-592,1,0,0,0],[D,9800,-1602,-592,1.037,0,0,0])
-for(let i=1;i<keys.length;i++)if(keys[i][0]<=keys[i-1][0])throw Error('Revisar tiempos de cámara')
+// Conservar el recorte histórico de claves automáticas en planos breves, nunca el de una instrucción explícita.
+if(spatial&&keys.at(-1)[0]>=transitionStart){keys.pop();keyLabels.pop()}
+keys.push([transitionStart,9800,-131,27,.95,-4,4,1],[end+.36,9800,-1510,-551,.94,-1,-2,2],[end+.96,9800,-1602,-592,1,0,0,0],[D,9800,-1602,-592,1.037,0,0,0])
+keyLabels.push('Inicio de transición al cierre','Transición al cierre','Placa de cierre','Fin del video')
+for(let i=1;i<keys.length;i++)if(keys[i][0]<=keys[i-1][0])throw Error(`Revisar tiempos de cámara: ${keyLabels[i]} (${seconds(keys[i][0])}) debe ir después de ${keyLabels[i-1]} (${seconds(keys[i-1][0])})`)
+if(process.argv.includes('--validar-camara')){
+ console.log(`Cámara validada. Transición al cierre: ${seconds(transitionStart)}; placa: 4,913 s.`)
+ process.exit(0)
+}
+const ratio=require(dir+'/datos.json'),subs=JSON.parse(fs.readFileSync('sub.json'))
+const checks=JSON.parse(fs.readFileSync('contraste.json'))
 if(photo)for(const q of rows)for(const layer of q.capas||[]){
  const {claves,sombra=15}=layer[9]??{}
  if(!Number.isFinite(sombra)||sombra<0)throw Error('Sombra inválida en '+layer[0])
